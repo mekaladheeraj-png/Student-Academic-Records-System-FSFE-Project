@@ -1,0 +1,451 @@
+
+<!DOCTYPE html> <!-- Declares the document as HTML5 -->
+
+<html lang="en"> <!-- Starts the HTML document and specifies English -->
+
+<head> <!-- Contains document metadata and CSS -->
+
+    <meta charset="UTF-8"> 							<!-- Supports standard Unicode characters -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 	<!-- Makes page responsive -->
+
+    <title> Section14 Dashboard - Using  HTML, CSS and  DOM </title> 	<!-- Sets browser tab title -->
+
+    <style>					 /* Starts the internal CSS stylesheet */
+
+        * { 					/* Selects every HTML element */
+            box-sizing: border-box; 		/* Includes padding and border in element dimensions */
+            margin: 0; 				/* Removes default outer spacing */
+            padding: 0; 			/* Removes default inner spacing */
+        } 					/* Ends universal selector */
+
+
+        body {					 /* Styles the complete webpage */
+            font-family: Arial, sans-serif; 	/* Sets the font family */
+            background-color: #f0f0f7; 		/* Sets the page background */
+            color: #112 			/* Sets default text color */
+            line-height: 1.6; 			/* Improves text readability */
+        } 					/* Ends body styling */
+
+        header { 
+						/* 1. Add the image path or URL */
+      background-image: C:\Users\Lenvo\Desktop\img.jpg;
+
+      /* 2. Scale and position the image properly */
+      background-size: cover;       /* Fills the entire header without distortion */
+      background-position: center;  /* Centers the image */
+      background-repeat: no-repeat; /* Prevents tiling */
+
+      /* 3. Set dimensions and text styling */
+      height: 300px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;				/* Styles the page header */
+            background-color: #ff11ff; 		/* Sets header background */
+            color: Green; 			/* Sets header text color */
+            padding: 5px;			 /* Adds internal spacing */
+            text-align: center; 		/* Aligns text to center */
+        } 					/* Ends header styling */
+
+        nav {					 /* Styles the navigation bar */
+            background-color: #44444a; 		/* Sets navigation background */
+            padding: 5px; 			/* Adds navigation spacing */
+            text-align: center; 		/* Centers navigation links */
+        } 					/* Ends navigation styling */
+
+        nav a { 				/* Selects navigation hyperlinks */
+            color: Blue;			 /* Changes link color to white */
+            text-decoration: none;		 /* Removes underline */
+            margin: 15px; 			/* Adds space between links */
+            font-weight: Bold; 			/* Makes links bold */
+        } 					/* Ends navigation link styling */
+
+        nav a:hover { 				/* Applies styles when hovering over links */
+            color: #012345; 			/* Changes link color on hover */
+        } 					/* Ends hover styling */
+
+        .container { 				/* Defines the main content container */
+            width: 90%; 			/* Uses 90 percent of available width */
+            max-width: 1200px;			 /* Limits maximum container width */
+            margin: 25px auto; 			/* Centers the container */
+        } 					/* Ends container styling */
+
+        .card { 				/* Defines reusable content cards */
+            background-color: #f0f1f2;		 /* Sets card background */
+            padding: 20px; 			/* Adds card internal spacing */
+            margin-bottom: 20px;		 /* Adds spacing below each card */
+            border-radius: 10px; 		/* Rounds card corners */
+            box-shadow: 0 3px 8px rgba(1,2,2,2.1); /* Adds a subtle shadow */
+        } 					/* Ends card styling */
+
+        h2 { 					/* Styles section headings */
+            color: #137342; 			/* Sets heading color */
+            margin-bottom: 10px; 		/* Adds spacing below headings */
+        } 					/* Ends heading styling */
+
+        .profile { 				/* Styles the student profile section */
+            display: flex; 			/* Places profile items horizontally */
+            align-items: center; 		/* Vertically aligns profile items */
+            gap: 20px;				 /* Adds space between profile items */
+            flex-wrap: wrap; 			/* Allows items to wrap on smaller screens */
+        } 					/* Ends profile styling */
+
+        .profile img { 				/* Styles the profile image */
+            width: 110px; 			/* Sets image width */
+            height: 110px;			 /* Sets image height */
+            border-radius: 50%; 		/* Makes image circular */
+            object-fit: cover; 			/* Maintains image proportions */
+        }					 /* Ends profile image styling */
+
+        .grid { 				/* Creates a responsive grid layout */
+            display: grid;			 /* Enables CSS Grid */
+            grid-template-columns: repeat(auto-fit, minmax(20px, 1fr)); /* Creates responsive columns */
+            gap: 25px; 				/* Adds spacing between grid items */
+        } 					/* Ends grid styling */
+
+        .stat { 				/* Styles individual statistics cards */
+            background-color: #e1efff; 		/* Sets statistics background */
+            padding: 20px; 			/* Adds internal spacing */
+            text-align: center; 		/* Centers statistics text */
+            border-radius: 8px; 		/* Rounds card corners */
+        } 					/* Ends statistics styling */
+
+        .stat h3 { 				/* Styles statistic values */
+            font-size: 28px; 			/* Increases number size */
+            color: #24558a;			 /* Sets number color */
+        } 					/* Ends statistic heading styling */
+
+        input, select, button { 		/* Styles form controls */
+            padding: 5px; 			/* Adds internal spacing */
+            margin: 5px 0; 			/* Adds vertical spacing */
+            border: 1px solid #bbb; 		/* Adds a border */
+            border-radius: 5px; 		/* Rounds corners */
+            font-size: 15px;			 /* Sets text size */
+        } 					/* Ends form control styling */
+
+        input, select { 			/* Styles input fields and dropdowns */
+            width: 100%; 			/* Makes fields full width */
+        } 					/* Ends input styling */
+
+        button { 				/* Styles all buttons */
+            background-color: #99598a;		 /* Sets button background */
+            color: Blue; 			/* Sets button text color */
+            border: none;			 /* Removes button border */
+            cursor: pointer;			 /* Displays hand cursor */
+            transition: 0.3s; 			/* Adds smooth hover transition */
+        } 					/* Ends button styling */
+
+        button:hover { 				/* Styles buttons during hover */
+            background-color: Red;		 /* Darkens button background */
+        } 	
+						/* Ends button hover styling */
+  	button:focus-visible 
+	{
+    	outline: 100px green;
+  	}
+
+ 
+
+         table { 				/* Styles the student table */
+            width: 100%; 			/* Makes table full width */
+            border-collapse: collapse;		 /* Combines adjacent borders */
+        } 					/* Ends table styling */
+
+        th, td { 				/* Styles table header and data cells */20
+20
+
+            padding: 12px; 			/* Adds cell spacing */
+            border: 1px solid #ddd; 		/* Adds cell borders */
+            text-align: left;			 /* Aligns cell text left */
+        } 					/* Ends table cell styling */
+
+        th { 					/* Styles table headings */
+            background-color: #99977a; 		/* Sets heading background */
+            color: Green; 			/* Sets heading text color */
+        } 					/* Ends table heading styling */
+
+        .task-item { 				/* Styles dynamically created tasks */
+            display: flex; 			/* Places task text and button horizontally */
+            justify-content: space-between; 	/* Separates task and button */
+            align-items: center; 		/* Vertically aligns task content */
+            background-color: #eef4fa; 		/* Sets task background */
+            padding: 10px; 			/* Adds internal spacing */
+            margin-top: 8px;			 /* Adds space above each task */
+            border-radius: 5px; 		/* Rounds task corners */
+            gap: 10px; 				/* Adds spacing between task elements */
+        } 					/* Ends task styling */
+
+        .task-item span { 			/* Styles task text */ 
+            overflow-wrap: anywhere; 		/* Prevents long text overflow */
+        } 					/* Ends task text styling */
+
+        .completed { 				/* Defines completed task appearance */
+            text-decoration: line-through; 	/* Draws a line through text */
+            color: gray; 			/* Changes completed task color */
+        } 					/* Ends completed task styling */
+
+        .dark-mode { 				/* Defines dark theme styles */
+            background-color: #18212b; 		/* Changes page background */
+            color: white; 			/* Changes default text color */
+        } 					/* Ends dark theme styling */
+
+        .dark-mode .card { 			/* Styles cards in dark mode */
+            background-color: #293746; 		/* Changes card background */
+            color: white; 			/* Changes card text color */
+        } 					/* Ends dark card styling */
+
+        .dark-mode h2 { 			/* Styles headings in dark mode */
+            color: #9ecbff; 			/* Changes heading color */
+        } 					/* Ends dark heading styling */
+
+        footer { 				/* Styles the page footer */
+            background-color: #173b67; 		/* Sets footer background */
+            color:Green ; 			/* Sets footer text color */
+            text-align: center; 		/* Centers footer text */
+            padding: 15px; 			/* Adds footer spacing */
+            margin-top: 20px; 			/* Adds space above footer */
+        } 					/* Ends footer styling */
+
+        @media (max-width: 600px) {		 /* Applies styles on small screens */
+            nav a { 				/* Selects navigation links on mobile */
+                display: inline-block; 		/* Allows links to wrap */
+                margin: 5px; 			/* Reduces link spacing */
+            } 					/* Ends mobile navigation styling */
+
+            .profile { 				/* Selects profile on mobile */
+                flex-direction: column; 	/* Stacks profile items vertically */
+                text-align: center; 		/* Centers profile text */
+            } 					/* Ends mobile profile styling */
+        } 					/* Ends responsive media query */
+
+    </style> 					<!-- Ends internal CSS stylesheet -->
+</head> 					<!-- Ends document head -->
+
+<body> 						<!-- Starts visible webpage content -->
+
+    <header> 					<!-- Creates the main page header -->
+        <h1> Dr.G.Sudhakar- Dashboard</h1> 		<!-- Displays the main heading -->
+        <p>Demonstration of HTML, CSS and JavaScript DOM</p> 		<!-- Displays project description -->
+        <p>Roll No :26200300xx</p>
+	<p>Email-Id:sanjeev@gmail.com</p>
+<p>Visit the official <a href="https://www.klh.edu.in" target="_blank"> HLH Website</a> website for extensive documentation.</p>
+
+    </header> 							<!-- Ends header -->
+
+    <nav> 					<!-- Creates the navigation menu -->
+        <a href="#profile">Profile</a> 		<!-- Navigates to profile section -->
+        <a href="#statistics">Statistics</a> 	<!-- Navigates to statistics section -->
+        <a href="#students">Students</a>	 <!-- Navigates to student table -->
+        <a href="#tasks">Tasks</a> 		<!-- Navigates to task section -->
+    </nav> 					<!-- Ends navigation menu -->
+
+    <main class="container">			 <!-- Creates the main content area -->
+
+        <section id="profile" class="card"> 		<!-- Creates profile section -->
+            <h2>Student Profile</h2> 			<!-- Displays section heading -->
+            <div class="profile"> 			<!-- Groups profile information -->
+                <img src="https://placehold.co/110x110?text=Student" alt="Student profile image"> <!-- Displays profile image -->
+
+                <div>					 <!-- Groups student details -->
+                    <h3 id="studentName">Student Name: Dr.G.Sudhakar</h3> 	<!-- Displays student name -->
+                    <p id="studentId">Student ID: 26200XXXXX</p> 		<!-- Displays student ID -->
+		    <p id= "sectionId"> section: 299 </p> 				<!-- Displays Section -->
+                    <p id= "deptId"> Department: Computer Science and Engineering 
+</p> 	<!-- Displays department -->
+
+                    <p id ="institutionName">Institution: KLH Deemed to be University</p> 		<!-- Displays institution -->
+                </div> 								<!-- Ends student details -->
+            </div> 								<!-- Ends profile information -->
+            <button onclick="changeName()">Change  Name</button> 	<!-- Calls function to change name -->
+	 
+  <button onclick="changeId()">Change  ID</button> 	<!-- Calls function to change  ID -->
+
+  <button onclick="changeSection()">change Section</button> 	
+ <!-- Calls function to change Section -->
+
+<button onclick="changedept()">change Dept</button>
+<!-- Calls function to change  Dept -->
+
+<button onclick="changeinstitution()">change Institution</button>
+<!-- Calls function to chang  Institution -->
+
+
+        </section> 								<!-- Ends profile section -->
+
+        <section id="statistics" class="card"> 					<!-- Creates statistics section -->
+            <h2>Academic Statistics</h2> 					<!-- Displays statistics heading -->
+            <div class="grid"> 							<!-- Creates statistics grid -->
+                <div class="stat">						 <!-- Creates first statistics card -->
+                    <h3 id="totalStudents">120</h3> 				<!-- Displays student count -->
+                    <p>Total Students</p> 					<!-- Describes statistic -->
+                </div> 								<!-- Ends first statistics card -->
+                <div class="stat"> 						<!-- Creates second statistics card -->
+                    <h3>8.5</h3> 						<!-- Displays GPA -->
+                    <p>Average GPA</p>						<!-- Describes statistic -->
+                </div> 								<!-- Ends second statistics card -->
+                <div class="stat"> 						<!-- Creates third statistics card -->
+                    <h3>95%</h3> 						<!-- Displays attendance -->
+                    <p>Attendance</p> 						<!-- Describes statistic -->
+                </div> 								<!-- Ends third statistics card -->
+            </div> 								<!-- Ends statistics grid -->
+        </section>								 <!-- Ends statistics section -->
+
+        <section id="students" class="card"> 		<!-- Creates student table section -->
+            <h2>Student Information</h2> 		<!-- Displays table heading -->
+            <table> 					<!-- Creates HTML table -->
+                <thead> 				<!-- Defines table header -->
+                    <tr> 				<!-- Creates header row -->
+                        <th>Student ID</th> 		<!-- Defines first column heading -->
+                        <th>Name</th> 			<!-- Defines second column heading -->
+                        <th>Department</th> 		<!-- Defines third column heading -->
+                    </tr> 				<!-- Ends header row -->
+                </thead> 				<!-- Ends table header -->
+                <tbody id="studentTable"> 		<!-- Defines table body for DOM manipulation -->
+                    <tr> 				<!-- Creates first student row -->
+                        <td>101</td> 			<!-- Displays student ID -->
+                        <td>Rahul</td> 			<!-- Displays student name -->
+                        <td>CSE</td> 			<!-- Displays department -->
+                    </tr> 				<!-- Ends first student row -->
+                    <tr>				 <!-- Creates second student row -->
+                        <td>102</td> 			<!-- Displays student ID -->
+                        <td>Priya</td> 			<!-- Displays student name -->
+                        <td>CSE</td> 			<!-- Displays department -->
+                    </tr> 				<!-- Ends second student row -->
+                </tbody> 				<!-- Ends table body -->
+            </table>					 <!-- Ends HTML table -->
+        </section> 					<!-- Ends student table section -->
+
+        <section class="card"> 				<!-- Creates add-student form section -->
+            <h2>Add New Student</h2> 			<!-- Displays form heading -->
+            <form id="studentForm"> 			<!-- Creates HTML form -->
+                <input type="number" id="newId" placeholder="Enter Student ID" required>	 <!-- Accepts student ID -->
+                <input type="text" id="newName" placeholder="Enter Student Name" required> 	<!-- Accepts student name -->
+                <select id="newDepartment"> 		<!-- Creates department dropdown -->
+                    <option value="CSE">Computer Science</option> 		<!-- Provides CSE option -->
+                    <option value="ECE">Electronics</option> 			<!-- Provides ECE option -->
+                    <option value="IT">Information Technology</option> 		<!-- Provides IT option -->
+                </select> 							<!-- Ends department dropdown -->
+                <button type="submit">Add Student</button> 			<!-- Submits the form -->
+            </form> 								<!-- Ends student form -->
+        </section> 								<!-- Ends add-student section -->
+
+        <section id="tasks" class="card"> 		<!-- Creates task management section -->
+            <h2>Task Management</h2> 			<!-- Displays task heading -->
+            <input type="text" id="taskInput" placeholder="Enter a new task"> 	<!-- Accepts task description -->
+            <button onclick="addTask()">Add Task</button> 	<!-- Calls addTask function -->
+            <div id="taskList"> 			<!-- Container for dynamically created tasks -->
+            </div> 					<!-- Ends task list container -->
+        </section> 					<!-- Ends task section -->
+
+        <section class="card"> 			<!-- Creates theme settings section -->
+            <h2>Display Settings</h2> 		<!-- Displays settings heading -->
+            <button id="themeButton">Toggle Dark / Light Mode</button> 	<!-- Provides theme switching button -->
+        </section> 				<!-- Ends settings section -->
+
+    </main> 			<!-- Ends main content area -->
+
+    <footer> 			<!-- Creates page footer -->
+        <p>HTML, CSS and DOM Practical Project | Web Technologies</p> 	<!-- Displays footer information -->
+        <p>Developed for Academic Demonstration </p> 			<!-- Displays project purpose -->
+	<p>By Dr.G.Sudhakar, Professor, Department of CSE, KLH Deemed to be University </p> 	<!-- Displays Developers info -->    
+</footer> 			<!-- Ends footer -->
+
+    <script> // Starts JavaScript code for DOM manipulation
+
+        function changeName() { 					// Defines a function to change student name
+            let name = prompt("Enter the new student name:"); 		// Requests a name from the user
+            if (name && name.trim() !== "") { 				// Checks that the name is not empty
+                document.getElementById("studentName").textContent = "Student Name: " + name.trim();  // Updates HTML text through DOM
+            } 								// Ends name validation
+        } 								// Ends changeName function
+	function changeId() { 						// Defines a function to change student ID
+            let Id = prompt("Enter the new student ID:"); 		// Requests a ID from the user
+            if (Id && Id.trim() !== "") { 				// Checks that the name is not empty
+                document.getElementById("studentId").textContent = "Student Id: " + Id.trim(); 	// Updates HTML text through DOM
+            } 								// Ends name validation
+        } 								// Ends changeId function
+
+function changeSection() { 						// Defines a function to change Section
+             let section = prompt("Enter the new student Section:"); 		// Requests a name from the user
+            if (section && section.trim() !== "") { 				// Checks that the Section is not empty
+                document.getElementById("sectionId").textContent = "Section: " + section.trim();  // Updates HTML text through DOM
+            } 								// Ends name validation
+
+        } 								// Ends changeId function
+function changedept()
+{
+// Defines a function to change Section
+             let dept = prompt("Enter the new Department Name:"); 		// Requests a name from the user
+           
+ if (dept && dept.trim() !== "")
+ { 		// Checks that the Section is not empty
+                document.getElementById("deptId").textContent = "Dept: " + dept.trim();  // Updates HTML text through DOM
+            } 								// Ends name validation
+
+        } 	// Ends changeId function
+
+function changeinstitution()
+{
+// Defines a function to change Section
+             let inst = prompt("Enter the new Institution Name:"); 		// Requests a name from the user
+           
+ if (inst && inst.trim() !== "")
+ { 		// Checks that the Section is not empty
+                document.getElementById("institutionName").textContent = "Institution: " + inst.trim();  // Updates HTML text through DOM
+            } 								// Ends name validation
+
+        } 	// Ends changeId function
+
+        document.getElementById("studentForm").addEventListener("submit", function(event) { 	// Registers the form submission event
+            event.preventDefault(); 					// Prevents automatic page refresh
+            let id = document.getElementById("newId").value.trim();	 // Reads the student ID
+            let name = document.getElementById("newName").value.trim();	 // Reads the student name
+            let department = document.getElementById("newDepartment").value; 	// Reads selected department
+            if (!id || !name) { 					// Checks required input values
+                alert("Please enter all student details."); 		// Displays validation message
+                return; 						// Stops execution when data is missing
+            } 								// Ends input validation
+            let table = document.getElementById("studentTable"); 	// Selects the student table body
+            let row = document.createElement("tr"); 			// Creates a new table row
+            row.innerHTML = `<td>${id}</td><td>${name}</td><td>${department}</td>`; 	// Inserts student information into row
+            table.appendChild(row); // Adds the row to the HTML table
+            document.getElementById("totalStudents").textContent = Number(document.getElementById("totalStudents").textContent) + 1; 									// Increases displayed student count
+            document.getElementById("studentForm").reset(); 		// Clears form fields after submission
+            alert("Student added successfully!"); 			// Displays success message
+        }); 
+									// Ends form submit event listener
+
+        function addTask() { 						// Defines a function to add tasks
+            let input = document.getElementById("taskInput"); 		// Selects task input field
+            let task = input.value.trim(); 				// Reads and removes extra spaces from task
+            if (task === "") { 						// Checks whether task is empty
+                alert("Please enter a task."); 				// Displays validation message
+                return; 						// Stops function execution
+            } 								// Ends empty task validation
+            let taskItem = document.createElement("div"); 		// Creates a new task container
+            taskItem.className = "task-item"; 				// Assigns CSS class to task container
+            let taskText = document.createElement("span"); 		// Creates a span for task text
+            taskText.textContent = task; 				// Adds task description safely as text
+            taskText.addEventListener("click", function() { 		// Registers click event on task text
+                taskText.classList.toggle("completed"); 		// Toggles completed task appearance
+            }); 							// Ends task click event listener
+            let deleteButton = document.createElement("button"); 	// Creates a delete button
+            deleteButton.textContent = "Delete"; 			// Sets delete button text
+            deleteButton.addEventListener("click", function() { 	// Registers delete button click event
+                taskItem.remove(); 					// Removes task element from DOM
+            }); 							// Ends delete event listener
+            taskItem.appendChild(taskText); 				// Adds task text to task container
+            taskItem.appendChild(deleteButton); 			// Adds delete button to task container
+            document.getElementById("taskList").appendChild(taskItem); // Adds task container to webpage
+            input.value = ""; 						// Clears task input field
+        } 								// Ends addTask function
+
+        document.getElementById("themeButton").addEventListener("click", function() { 	// Registers theme button click event
+            document.body.classList.toggle("dark-mode"); 				// Toggles dark-mode CSS class on body
+        }); 							// Ends theme button event listener
+
+    </script> 							<!-- Ends JavaScript code -->
+
+</body> 							<!-- Ends visible webpage content -->
+</html> 							<!-- Ends HTML document -->
